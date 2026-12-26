@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AniCast — Your Sky, My Forecast.</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+<script defer src="weather-card.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="20" r="10" fill="#ffbd46"/><path d="M21 2v4M8 7l3 3M34 7l-3 3M3 19h4M35 19h4" stroke="#eda52c" stroke-width="3" stroke-linecap="round"/><path fill="#24644e" d="M1 24Q10 18 23 26T41 24Q21 53 1 24"/><path fill="#579779" d="M11 22Q22 16 41 22Q35 31 11 22"/></svg><span>AniCast<em>Your Sky, My Forecast.</em></span></div>
+<form role="search"><button aria-label="Search" data-icon="search"></button><input type="search" aria-label="Search for a city" placeholder="Search for a city" autocomplete="off" required maxlength="100"><div id="results" hidden></div></form>
+<button id="locate" title="Use my location" aria-label="Use my location"><i data-icon="locate"></i><span>My location</span></button>
+<div class="units"><button aria-pressed="true">°C</button><button aria-pressed="false">°F</button></div>
+</header>
+<main>
+<div id="status" role="status"></div>
+<section class="hero">
+<button id="share" aria-label="Share weather" title="Share weather" disabled><i data-icon="share"></i><span>Share</span></button>
+<h1><i data-icon="pin"></i><span id="city">Jamshedpur, Jharkhand</span></h1>
+<div id="date"></div>
+<div class="reading"><strong id="temp">–°</strong><div><div id="condition">Loading weather…</div><div id="range"></div></div></div>
+<div class="update"><span id="updated"></span><button id="refresh" aria-label="Refresh weather" title="Refresh weather" data-icon="refresh"></button></div>
+</section>
+<div class="grid">
+<section class="panel hourly">
+<div class="heading"><h2><i data-icon="clock"></i>Hourly forecast</h2><button id="prev" aria-label="Previous hours" data-icon="prev"></button><button id="next" aria-label="Next hours" data-icon="next"></button></div>
+<div id="hours"></div>
+</section>
+<section class="panel weekly"><h2><i data-icon="calendar"></i>7-day forecast</h2><div id="days"></div></section>
+<section class="panel details"><h2><i data-icon="sun"></i>Today’s highlights</h2><div id="metrics"></div></section>
+</div>
+</main>
+<dialog id="shareBox" aria-labelledby="shareTitle">
+<div class="heading"><h2 id="shareTitle">Share weather</h2><button id="closeShare" aria-label="Close">×</button></div>
+<div class="formats"><button id="imageMode" aria-pressed="true">WhatsApp image</button><button id="textMode" aria-pressed="false">Text</button></div>
+<label><input type="checkbox" id="includeWeek"> Include 7-day forecast</label>
+<div id="imagePanel">
+<canvas width="1080" height="1080" id="card" aria-label="AniCast forecast image preview"></canvas>
+<p id="imageHint"></p>
+<div class="actions"><button id="saveCard">Save PNG</button><button id="shareCard">Share image…</button><a href="https://web.whatsapp.com/" target="_blank" rel="noopener" id="openWhatsApp">WhatsApp Web ↗</a></div>
+</div>
+<div id="textPanel" hidden>
+<textarea id="preview" aria-label="Weather summary" readonly></textarea>
+<div class="actions"><button id="copyWeather">Copy text</button><button id="sendWeather"><i data-icon="share"></i>Share…</button></div>
+</div>
+<div id="shareStatus" role="status"></div>
+</dialog>
+<footer>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> · Places by <a href="https://www.geonames.org/">GeoNames</a></footer>
+</body></html>
+
